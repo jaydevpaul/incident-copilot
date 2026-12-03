@@ -1,0 +1,102 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:incident-copilot:contracts:log-event:v1",
+    "title": "Log event v1",
+    "description": "One log line written by any Incident Copilot service. One JSON object per line, written to stdout.",
+    "type": "object",
+    "required": [
+        "time",
+        "level",
+        "service",
+        "event",
+        "message"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "time": {
+            "description": "UTC time with milliseconds, for example 2026-11-21T03:45:12.345Z",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+        },
+        "level": {
+            "description": "Only the levels both Python and Java have",
+            "enum": [
+                "debug",
+                "info",
+                "warn",
+                "error"
+            ]
+        },
+        "service": {
+            "description": "Service name, lowercase with dashes, for example market-data",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,39}$"
+        },
+        "event": {
+            "description": "Fixed dotted name, thing.what_happened, for example order.rejected",
+            "type": "string",
+            "maxLength": 100,
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+        },
+        "message": {
+            "description": "Text for humans",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+        },
+        "order_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+        },
+        "trace_id": {
+            "description": "W3C trace ID: 32 lowercase hex characters. Empty in version 1",
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+        },
+        "error": {
+            "type": "object",
+            "required": [
+                "kind"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "kind": {
+                    "description": "Our own fixed reason, for example insufficient_funds",
+                    "type": "string",
+                    "maxLength": 64,
+                    "pattern": "^[a-z][a-z0-9_]*$"
+                },
+                "type": {
+                    "description": "Exception class name, for example TimeoutError",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "message": {
+                    "type": "string",
+                    "maxLength": 2000
+                },
+                "stack": {
+                    "type": "string",
+                    "maxLength": 8000
+                }
+            }
+        },
+        "ctx": {
+            "description": "Flat extra details: text, numbers or true/false only",
+            "type": "object",
+            "maxProperties": 20,
+            "propertyNames": {
+                "pattern": "^[a-z][a-z0-9_]{0,39}$"
+            },
+            "additionalProperties": {
+                "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                ],
+                "maxLength": 500
+            }
+        }
+    }
+}
