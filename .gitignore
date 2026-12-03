@@ -241,3 +241,9 @@ eval/results/
 .idea/
 .vscode/
 .DS_Store
+
+# Private notes and Claude Code files that stay on this laptop
+private/
+CLAUDE.md
+# Claude Code personal settings (project skills in .claude/skills are committed)
+.claude/settings.local.json
