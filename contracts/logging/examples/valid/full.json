@@ -1,0 +1,1 @@
+{"time":"2026-11-21T03:45:12.345Z","level":"warn","service":"orders","event":"order.rejected","message":"Order rejected: not enough free funds","order_id":"ord_8f3a91","trace_id":"4bf92f3577b34da6a3ce929d0e0e4736","error":{"kind":"insufficient_funds"},"ctx":{"symbol":"INFY","qty":50,"price":1520.5,"is_market_order":false}}
